@@ -1,0 +1,553 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VS HOST | Professional Website Solutions</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #080f1d;
+            color: white;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        /* NAVIGATION */
+
+        header {
+            background: #0c1729;
+            border-bottom: 1px solid #1d3150;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            min-height: 85px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo img {
+            height: 58px;
+            width: auto;
+            max-width: 180px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #d7e4f5;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #4da3ff;
+        }
+
+        /* HERO */
+
+        .hero {
+            padding: 110px 20px;
+            text-align: center;
+            background:
+                radial-gradient(circle at top, #19365c, #080f1d 65%);
+        }
+
+        .hero h1 {
+            font-size: clamp(35px, 6vw, 58px);
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #4da3ff;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: auto;
+            color: #b8c6da;
+            font-size: 17px;
+        }
+
+        .primary-btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 14px 28px;
+            background: #287de0;
+            color: white;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .primary-btn:hover {
+            background: #479aff;
+            transform: translateY(-3px);
+        }
+
+        /* GENERAL SECTIONS */
+
+        section {
+            padding: 75px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 34px;
+            margin-bottom: 40px;
+        }
+
+        .section-subtitle {
+            color: #a9b9ce;
+            text-align: center;
+            margin-top: -25px;
+            margin-bottom: 35px;
+        }
+
+        /* SERVICES */
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .service-card {
+            background: linear-gradient(145deg, #14243c, #0e192b);
+            border: 1px solid #263b60;
+            border-radius: 15px;
+            padding: 30px 24px;
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+            border-color: #4da3ff;
+        }
+
+        .service-icon {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .service-card h3 {
+            margin-bottom: 12px;
+            color: #65b0ff;
+        }
+
+        .service-card p {
+            color: #b8c6da;
+        }
+
+        /* ABOUT */
+
+        .about {
+            padding: 80px 0;
+        }
+
+        .about-box {
+            background: linear-gradient(135deg, #101d35, #07101f);
+            border: 1px solid #263b60;
+            border-radius: 20px;
+            padding: 55px 40px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+        }
+
+        .about-content {
+            max-width: 750px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .about-tag {
+            color: #4da3ff;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .about-content h2 {
+            color: white;
+            font-size: 36px;
+            margin: 18px 0;
+        }
+
+        .about-content p {
+            color: #b8c6da;
+            line-height: 1.8;
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 30px;
+            text-align: left;
+        }
+
+        .about-features div {
+            background: #142642;
+            border: 1px solid #29466e;
+            padding: 15px;
+            border-radius: 10px;
+            color: #e6f1ff;
+        }
+
+        /* PRICING */
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .price-card {
+            background: #111f34;
+            border: 1px solid #263b60;
+            border-radius: 15px;
+            padding: 32px 24px;
+            text-align: center;
+        }
+
+        .price-card.featured {
+            border: 2px solid #398ee9;
+            transform: translateY(-5px);
+        }
+
+        .price-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            color: #4da3ff;
+            font-size: 34px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .price-card p {
+            color: #b8c6da;
+            margin-bottom: 12px;
+        }
+
+        .price-note {
+            color: #91a4be;
+            text-align: center;
+            margin-top: 25px;
+            font-size: 13px;
+        }
+
+        /* CONTACT */
+
+        .contact-box {
+            max-width: 700px;
+            margin: auto;
+            padding: 40px;
+            text-align: center;
+            background: linear-gradient(145deg, #14243c, #0e192b);
+            border: 1px solid #263b60;
+            border-radius: 18px;
+        }
+
+        .contact-box p {
+            color: #b8c6da;
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 25px 15px;
+            text-align: center;
+            background: #0c1729;
+            border-top: 1px solid #1d3150;
+            color: #91a4be;
+            font-size: 14px;
+        }
+
+        /* MOBILE RESPONSIVE */
+
+        @media (max-width: 800px) {
+            .service-grid,
+            .pricing-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            nav {
+                flex-direction: column;
+                justify-content: center;
+                padding: 15px 0;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .service-grid,
+            .pricing-grid,
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+
+            .about-box {
+                padding: 35px 20px;
+            }
+
+            .about-content h2 {
+                font-size: 27px;
+            }
+
+            .contact-box {
+                padding: 28px 18px;
+            }
+
+            .hero {
+                padding: 75px 15px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .price-card.featured {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#home" class="logo">
+                    <img src="logo.png" alt="VS HOST Logo">
+                </a>
+
+                <div class="nav-links">
+                    <a href="#home">Home</a>
+                    <a href="#services">Services</a>
+                    <a href="#about">About Us</a>
+                    <a href="#pricing">Pricing</a>
+                    <a href="#contact">Contact</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO -->
+
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Build Your <span>Digital Future</span></h1>
+
+            <p>
+                Professional website solutions for businesses,
+                creators and individuals. Make your online presence
+                stand out with VS HOST.
+            </p>
+
+            <a href="#services" class="primary-btn">
+                Explore Our Services
+            </a>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+
+    <section id="services">
+        <div class="container">
+
+            <h2 class="section-title">Our Services</h2>
+
+            <div class="service-grid">
+
+                <div class="service-card">
+                    <div class="service-icon">🌐</div>
+                    <h3>Website Development</h3>
+                    <p>
+                        Modern and professional websites
+                        designed for your business.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🚀</div>
+                    <h3>Website Deployment</h3>
+                    <p>
+                        Help publishing your website
+                        online using suitable hosting platforms.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🛠️</div>
+                    <h3>Website Maintenance</h3>
+                    <p>
+                        Website updates, improvements
+                        and ongoing support.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+
+    <section id="about" class="about">
+        <div class="container">
+
+            <div class="about-box">
+                <div class="about-content">
+
+                    <span class="about-tag">WHO WE ARE</span>
+
+                    <h2>Building Your Digital Future</h2>
+
+                    <p>
+                        VS HOST helps businesses establish a strong
+                        online presence with modern, responsive and
+                        professional websites.
+                    </p>
+
+                    <p>
+                        We believe every business deserves a website
+                        that looks professional and helps it grow.
+                    </p>
+
+                    <div class="about-features">
+                        <div>✓ Modern Website Design</div>
+                        <div>✓ Mobile-Friendly Layout</div>
+                        <div>✓ Affordable Solutions</div>
+                        <div>✓ Dedicated Support</div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PRICING -->
+
+    <section id="pricing">
+        <div class="container">
+
+            <h2 class="section-title">Our Pricing</h2>
+
+            <p class="section-subtitle">
+                Example starting packages. Final prices depend on project requirements.
+            </p>
+
+            <div class="pricing-grid">
+
+                <div class="price-card">
+                    <h3>Starter</h3>
+                    <div class="price">₹999</div>
+                    <p>One-page website</p>
+                    <p>Responsive design</p>
+                    <p>Basic website setup</p>
+                </div>
+
+                <div class="price-card featured">
+                    <h3>Business</h3>
+                    <div class="price">₹2,499</div>
+                    <p>3–5 website pages</p>
+                    <p>Responsive design</p>
+                    <p>Contact section</p>
+                </div>
+
+                <div class="price-card">
+                    <h3>Professional</h3>
+                    <div class="price">₹3,999</div>
+                    <p>5–8 website pages</p>
+                    <p>Custom design</p>
+                    <p>Website deployment support</p>
+                </div>
+
+            </div>
+
+            <p class="price-note">
+                Domain registration and paid hosting, if required,
+                are charged separately.
+            </p>
+
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+
+    <section id="contact">
+        <div class="container">
+
+            <h2 class="section-title">Get In Touch</h2>
+
+            <div class="contact-box">
+
+                <h3>Let's Build Something Great</h3>
+
+                <p>
+                    Interested in a website for your business?
+                    Contact us to discuss your project.
+                </p>
+
+                <a href="mailto:your-email@example.com"
+                   class="primary-btn">
+                    Email Us
+                </a>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+        <p>© 2026 VS HOST. All Rights Reserved.</p>
+        <p>Professional Website Solutions</p>
+    </footer>
+
+</body>
+</html>
